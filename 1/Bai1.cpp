@@ -1,19 +1,41 @@
-# Tải và giải nén
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - ArtGallery</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+<body>
+    <div class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                @Html.ActionLink("ArtGallery", "Index", "Paintings", new { area = "" }, new { @class = "navbar-brand" })
+            </div>
+            <div class="navbar-collapse collapse">
+                <ul class="nav navbar-nav">
+                    <li>@Html.ActionLink("Xem tranh", "Index", "Paintings")</li><li>@Html.ActionLink("Thêm tranh", "Create", "Paintings")</li><li>@Html.ActionLink("Xem thống kê", "ThongKe", "Paintings")</li>
+                </ul>
+            </div>
+        </div>
+    </div>
 
-URL = "https://archive.ics.uci.edu/static/public/235/individual+household+electric+power+consumption.zip"
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer>
+            <p>&copy; @DateTime.Now.Year - PhoVanQuyen_2023602970</p>
+        </footer>
+    </div>
 
-TXT = "/content/household_power_consumption.txt"
-
-if not os.path.exists(TXT):
-    r = requests.get(URL, timeout=120)
-    r.raise_for_status()
-
-    with zipfile.ZipFile(io.BytesIO(r.content)) as z:
-        z.extractall("/content")
-
-raw = pd.read_csv(
-    TXT, sep=";", na_values=["?"], low_memory=False,
-    dtype={"Date": str, "Time": str},
-)
-
-raw.shape
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>
